@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBS/CBS Dentro ou Fora do DAS — TaxReform</title>
+<meta name="description" content="Simulador mensal: Simples puro (IBS/CBS dentro do DAS) × regime regular de IBS/CBS (fora do DAS) em 2027. Atualizado em 26/12/2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a4a;--azul:#1464c8;--esmeralda:#0a8a5f;--fundo:#e4ecf6;--card:#fff;--texto:#16283c;--muted:#52657a;--borda:#c7d5e8;--alerta:#8a5a00;--fundo-alerta:#fff7e0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+a{color:var(--azul)}
+:focus-visible{outline:3px solid var(--esmeralda);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--borda);z-index:10}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.marca{font-weight:800;color:var(--navy);text-decoration:none;font-size:1.1rem}
+nav.abas{display:flex;flex-wrap:wrap;gap:8px}
+nav.abas a{padding:7px 14px;border:1px solid var(--borda);border-radius:999px;text-decoration:none;font-weight:600;color:var(--navy);background:#fff}
+nav.abas a[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--azul));color:#fff;padding:34px 0 28px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.2rem)}
+.hero p{margin:0;max-width:760px}
+.atualizado{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.9rem}
+main{padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px rgba(11,42,74,.06)}
+h2{color:var(--navy);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+label{display:block;font-weight:700;margin-bottom:5px}
+.ajuda{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+input{width:100%;padding:11px 12px;border:1.5px solid var(--borda);border-radius:10px;font:inherit;background:#fffdf0}
+.cenarios{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:9px 16px;border:1.5px solid var(--azul);background:#fff;color:var(--azul)}
+button:hover{background:var(--azul);color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--borda);text-align:left}
+td.valor,th.valor{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.destaque td{font-weight:800;color:var(--navy);background:#eef5ff}
+.leitura{font-size:1.05rem;font-weight:700;color:var(--navy)}
+.ressalvas{background:var(--fundo-alerta);border:1px solid #e8d28a;border-radius:16px;padding:22px}
+.ressalvas h2{color:var(--alerta)}
+footer{background:var(--navy);color:#dbe7f5;padding:24px 0;font-size:.92rem}
+footer a{color:#fff}
+@media(max-width:560px){td.valor,th.valor{white-space:normal}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="marca" href="index.html">TaxReform</a>
+<nav class="abas" aria-label="Abas do site">
+<a href="index.html">Calculadora IBS/CBS</a>
+<a href="ibs-cbs-dentro-ou-fora-do-das.html" aria-current="page">IBS/CBS Dentro ou Fora do DAS</a>
+</nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<h1>IBS/CBS Dentro ou Fora do DAS</h1>
+<p>Simulador mensal de 2027: <strong>A) Simples puro</strong>, com IBS/CBS dentro do DAS, contra <strong>B) regime regular de IBS/CBS</strong>, com DAS residual mais IBS/CBS fora do DAS e crédito das compras. As alíquotas do DAS entram como dado do contador — o modelo não inventa tabela do Simples.</p>
+<span class="atualizado">Atualizado em 26/12/2026</span>
+</div></section>
+
+<main class="wrap">
+<section class="card" aria-labelledby="cenarios-titulo">
+<h2 id="cenarios-titulo">Exemplos para testar</h2>
+<p>Cinco cenários <strong>100% hipotéticos</strong>, só para ver a conta funcionando. Não são números de empresa nenhuma.</p>
+<div class="cenarios" id="cenarios"></div>
+</section>
+
+<form id="simulador" novalidate>
+<section class="card" aria-labelledby="entradas-titulo">
+<h2 id="entradas-titulo">Entradas — mês típico de 2027</h2>
+<div class="grid">
+<div><label for="mercadorias">Receita de mercadorias (marketplace) — R$/mês</label>
+<input id="mercadorias" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+<div><label for="servicos">Receita de serviços (oficina) — R$/mês</label>
+<input id="servicos" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+<div><label for="das-puro">DAS total no Simples puro — % efetivo sobre a receita</label>
+<input id="das-puro" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+<p class="ajuda">Percentual efetivo informado pelo contador (DAS ÷ receita).</p></div>
+<div><label for="das-residual">DAS sem IBS/CBS no regime regular — % efetivo</label>
+<input id="das-residual" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+<p class="ajuda">DAS residual informado pelo contador, já sem a parcela de IBS/CBS.</p></div>
+<div><label for="compras">Compras/insumos com crédito de IBS/CBS — R$/mês</label>
+<input id="compras" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+<p class="ajuda">Só o que o contador confirmar como creditável.</p></div>
+<div><label for="reducao-vendas">Redução de alíquota nas vendas — % (se houver)</label>
+<input id="reducao-vendas" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+<p class="ajuda">Ex.: classificação com redução. 0% = alíquota padrão. Confirmar a classificação antes.</p></div>
+<div><label for="reducao-compras">Redução de alíquota nas compras — % (se houver)</label>
+<input id="reducao-compras" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+<p class="ajuda">Aplica-se ao crédito das compras.</p></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="parametros-titulo">
+<h2 id="parametros-titulo">Parâmetros 2027 — Resolução do Senado nº 61/2026</h2>
+<div class="grid">
+<div><label for="cbs">CBS padrão 2027 — %</label>
+<input id="cbs" type="number" min="0" step="0.01" inputmode="decimal" value="10.4">
+<p class="ajuda">Cobrança padrão de 2027; não é a alíquota da empresa no Simples puro.</p></div>
+<div><label for="ibs">IBS padrão 2027 — %</label>
+<input id="ibs" type="number" min="0" step="0.01" inputmode="decimal" value="0.1">
+<p class="ajuda">0,05% estadual + 0,05% municipal.</p></div>
+</div>
+<p class="ajuda">Marco de cobrança: CBS, IBS e Imposto Seletivo só a partir de <strong>01/03/2027</strong> (Comunicado Conjunto RFB/CGIBS de 23/12/2026 e Ato Conjunto nº 27/2026 para o Simples puro, data única). Até 28/02/2027 valem os tributos e as escriturações atuais, sem destaque obrigatório para o Simples puro.</p>
+</section>
+</form>
+
+<section class="card" aria-labelledby="resultado-titulo">
+<h2 id="resultado-titulo">Resultado mensal</h2>
+<table>
+<thead><tr><th scope="col">Conta</th><th scope="col" class="valor">Valor</th></tr></thead>
+<tbody id="resultado"></tbody>
+</table>
+<p class="leitura" id="leitura" aria-live="polite"></p>
+<p class="ajuda">Diferença positiva = regime regular mais caro no mês; negativa = mais barato, neste modelo simplificado. Se o crédito das compras passar do IBS/CBS das vendas, o excedente vira saldo — conferir com o contador como aproveita. Acima das compras de equilíbrio, o regime regular fica mais barato neste modelo.</p>
+</section>
+
+<section class="ressalvas" aria-labelledby="ressalvas-titulo">
+<h2 id="ressalvas-titulo">Ressalvas — ler antes de decidir</h2>
+<ol>
+<li>Não decide sozinho: classificação de produtos/serviço, crédito que o cliente do regime regular enxerga ao comprar do Simples, preço de fornecedores e fluxo de caixa (Ato Conjunto nº 15/2026) ficam fora da conta.</li>
+<li>DAS de janeiro/fevereiro de 2027 e o desfecho da opção pelo regime regular seguem a confirmar com o contador; a janela de março/2027 (renúncia ou nova opção) é o momento de usar este modelo com números reais.</li>
+<li>Sem saldo credor de PIS/Cofins e sem crédito de estoque na conta — entram à parte, item a item, se existirem (IN RFB nº 2.355/2026).</li>
+<li>Cide-Digital (01/04/2027) incide sobre a comissão da plataforma, não entra aqui; acompanhar eventual reajuste de comissão/tarifa.</li>
+</ol>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>TaxReform — simulador para estudo. Não substitui a análise do contador. Atualizado em 26/12/2026.</p>
+</div></footer>
+
+<script>
+"use strict";
+const cenarios = [
+  {nome:"1. Exemplo original", mercadorias:80000, servicos:20000, dasPuro:9, dasResidual:6, compras:40000, reducaoVendas:0, reducaoCompras:0},
+  {nome:"2. Compras altas", mercadorias:80000, servicos:20000, dasPuro:9, dasResidual:6, compras:80000, reducaoVendas:0, reducaoCompras:0},
+  {nome:"3. Oficina maior, compras baixas", mercadorias:40000, servicos:60000, dasPuro:12, dasResidual:7, compras:15000, reducaoVendas:0, reducaoCompras:0},
+  {nome:"4. Vendas com redução de 30%", mercadorias:80000, servicos:20000, dasPuro:9, dasResidual:6, compras:40000, reducaoVendas:30, reducaoCompras:0},
+  {nome:"5. Receita menor, compras médias", mercadorias:30000, servicos:10000, dasPuro:7, dasResidual:4.5, compras:20000, reducaoVendas:0, reducaoCompras:0}
+];
+const campos = {mercadorias:"mercadorias", servicos:"servicos", dasPuro:"das-puro", dasResidual:"das-residual", compras:"compras", reducaoVendas:"reducao-vendas", reducaoCompras:"reducao-compras", cbs:"cbs", ibs:"ibs"};
+const moeda = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+const pct = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) + "%";
+const num = id => { const v = parseFloat(document.getElementById(id).value.replace(",",".")); return Number.isFinite(v) ? v : 0; };
+
+function calcular(e){
+  const receita = e.mercadorias + e.servicos;
+  const aliquota = (e.cbs + e.ibs) / 100;
+  const a = receita * e.dasPuro / 100;
+  const b1 = receita * e.dasResidual / 100;
+  const b2 = receita * aliquota * (1 - e.reducaoVendas / 100);
+  const b3 = e.compras * aliquota * (1 - e.reducaoCompras / 100);
+  const b = b1 + b2 - b3;
+  const diferenca = b - a;
+  const denominador = aliquota * (1 - e.reducaoCompras / 100);
+  const equilibrio = denominador === 0 ? 0 : (b1 + b2 - a) / denominador;
+  return {receita, a, b1, b2, b3, b, diferenca,
+    diferencaPontos: receita === 0 ? 0 : diferenca / receita * 100,
+    equilibrio, equilibrioPct: receita === 0 ? 0 : equilibrio / receita * 100};
+}
+
+function atualizar(){
+  const e = {};
+  for (const [chave, id] of Object.entries(campos)) e[chave] = num(id);
+  const r = calcular(e);
+  const linhas = [
+    ["Receita total", moeda.format(r.receita), false],
+    ["A) Simples puro — DAS total (IBS/CBS dentro do DAS)", moeda.format(r.a), true],
+    ["B1) Regime regular — DAS residual", moeda.format(r.b1), false],
+    ["B2) IBS/CBS sobre as vendas (fora do DAS)", moeda.format(r.b2), false],
+    ["B3) Crédito das compras", "− " + moeda.format(r.b3), false],
+    ["B) Regime regular — total (B1 + B2 − B3)", moeda.format(r.b), true],
+    ["Diferença (B − A)", moeda.format(r.diferenca), true],
+    ["Diferença em pontos da receita", pct(r.diferencaPontos), false],
+    ["Compras creditáveis de equilíbrio (B = A) — R$/mês", moeda.format(r.equilibrio), false],
+    ["Equilíbrio como % da receita", pct(r.equilibrioPct), false]
+  ];
+  document.getElementById("resultado").innerHTML = linhas.map(([rotulo, valor, destaque]) =>
+    `<tr${destaque ? ' class="destaque"' : ""}><td>${rotulo}</td><td class="valor">${valor}</td></tr>`).join("");
+  const leitura = document.getElementById("leitura");
+  if (r.receita === 0) leitura.textContent = "Preencha as entradas ou carregue um exemplo hipotético.";
+  else if (r.diferenca > 0) leitura.textContent = `Neste cenário, o regime regular sai ${moeda.format(r.diferenca)}/mês mais caro que o Simples puro — só o tributo do mês, ver ressalvas.`;
+  else if (r.diferenca < 0) leitura.textContent = `Neste cenário, o regime regular sai ${moeda.format(-r.diferenca)}/mês mais barato que o Simples puro — só o tributo do mês, ver ressalvas.`;
+  else leitura.textContent = "Neste cenário, os dois regimes empatam no tributo do mês — ver ressalvas.";
+}
+
+const caixa = document.getElementById("cenarios");
+cenarios.forEach(c => {
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.textContent = c.nome;
+  botao.addEventListener("click", () => {
+    for (const chave of ["mercadorias","servicos","dasPuro","dasResidual","compras","reducaoVendas","reducaoCompras"])
+      document.getElementById(campos[chave]).value = c[chave];
+    document.getElementById("cbs").value = 10.4;
+    document.getElementById("ibs").value = 0.1;
+    atualizar();
+  });
+  caixa.appendChild(botao);
+});
+document.getElementById("simulador").addEventListener("input", atualizar);
+atualizar();
+</script>
+</body>
+</html>

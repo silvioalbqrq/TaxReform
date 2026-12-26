@@ -65,3 +65,9 @@ Para atualizar o seu site no GitHub Pages (`silvioalbqrq/TaxReform`):
    ```
 4. O GitHub Pages atualizará o site automaticamente em:  
    `https://silvioalbqrq.github.io/TaxReform/`
+
+---
+
+## 🗓️ Histórico de atualizações
+
+- **26/12/2026** — Nova aba **IBS/CBS Dentro ou Fora do DAS** (`ibs-cbs-dentro-ou-fora-do-das.html`): simulador mensal calculável no navegador comparando o Simples puro (IBS/CBS dentro do DAS) com o regime regular de IBS/CBS (fora do DAS) em 2027, com CBS 10,4% e IBS 0,1% editáveis (Resolução do Senado nº 61/2026), cinco cenários 100% hipotéticos carregáveis e ressalvas (classificação, crédito do cliente, fluxo de caixa, DAS de jan./fev. de 2027, janela de março/2027). Link no cabeçalho da calculadora principal.
