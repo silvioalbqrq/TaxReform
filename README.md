@@ -1,6 +1,6 @@
 # TaxReform | Calculadora IBS/CBS — Simples Nacional Pro
 
-Simulador técnico e estratégico para tomada de decisão no Simples Nacional frente à Reforma Tributária sobre o Consumo (**Emenda Constitucional nº 132/2023**, **Lei Complementar nº 123/2006**, **PLP 68/2024** e **Resolução CGSN nº 186/2026**).
+Simulador técnico e estratégico para tomada de decisão no Simples Nacional frente à Reforma Tributária sobre o Consumo (**Emenda Constitucional nº 132/2023**, **Lei Complementar nº 123/2006**, **LC 214/2025**, **Resolução CGSN nº 186/2026** e **Resolução do Senado nº 61/2026**).
 
 > Visual padrão Hub Fiscal (navy, azul e esmeralda), fonte Plus Jakarta Sans, com logotipo e favicon próprios.
 
@@ -9,8 +9,8 @@ Simulador técnico e estratégico para tomada de decisão no Simples Nacional fr
 ## 🎯 Principais Funcionalidades
 
 1. **Alíquota da CBS (Federal) Totalmente Editável**:
-   - Como a alíquota final da CBS ainda depende de fixação pelo Senado Federal e Comitê Gestor, a calculadora possui um módulo dedicado onde o usuário pode **digitar qualquer alíquota** (ex: `7.0%`, `8.5%`, `8.8%`, `9.5%`, etc.) ou usar o slider interativo.
-   - Botões de presets rápidos (`7.5% Mínimo`, `8.8% Estimativa Oficial Fazenda`, `9.5% Conservador`).
+   - Padrão de 2027: **CBS de 10,4% e IBS de 0,1%** (Resolução do Senado nº 61/2026), com cobrança de CBS/IBS só a partir de **01/03/2027**; tributos atuais até 28/02/2027 e Simples puro sem destaque obrigatório até essa data.
+   - Os campos seguem editáveis (digitar ou slider) para cenários, com presets de CBS `10,40% (2027)`, `11,00% (cenário)` e `12,00% (cenário alto)`.
    - Alíquota do IBS (Subnacional) também ajustável, com exibição instantânea do **IVA Total (CBS + IBS)**.
 
 2. **Cálculo Oficial da LC 123/2006 por RBT12**:
@@ -22,7 +22,7 @@ Simulador técnico e estratégico para tomada de decisão no Simples Nacional fr
 
 3. **Cronograma Escalonado da Transição (2026 a 2033)**:
    - **2026 (Ano Teste)**: CBS 0,9% e IBS 0,1% compensáveis com PIS/Cofins.
-   - **2027 (CBS Plena)**: Entrada da CBS integral e extinção do PIS/Cofins; ICMS e ISS continuam no DAS.
+   - **2027 (CBS Plena)**: CBS de 10,4% e IBS de 0,1% (Resolução do Senado nº 61/2026), cobrança a partir de 01/03/2027; ICMS e ISS continuam no DAS.
    - **2029 a 2032 (Transição do IBS)**: Redução gradual do ICMS/ISS à proporção de 1/10 ao ano.
    - **2033 (Regime Pleno Definitivo)**: Vigência integral do IVA Dual (~26,5%).
 
@@ -69,6 +69,8 @@ Para atualizar o seu site no GitHub Pages (`silvioalbqrq/TaxReform`):
 ---
 
 ## 🗓️ Histórico de atualizações
+
+- **29/12/2026** — Página principal atualizada: padrão de 2027 com CBS de 10,4% e IBS de 0,1% (Resolução do Senado nº 61/2026), marco de cobrança em 01/03/2027 (tributos atuais até 28/02/2027; Simples puro sem destaque obrigatório até essa data), remoção dos textos de calibragem/estimativa da CBS e dos defaults de 8,8%; cenários de 2029/2033 rotulados como cenário aritmético do teto legal, sem alíquota futura fixada.
 
 - **26/12/2026** — Nova aba **IBS/CBS Dentro ou Fora do DAS** (`ibs-cbs-dentro-ou-fora-do-das.html`): simulador mensal calculável no navegador comparando o Simples puro (IBS/CBS dentro do DAS) com o regime regular de IBS/CBS (fora do DAS) em 2027, com CBS 10,4% e IBS 0,1% editáveis (Resolução do Senado nº 61/2026), cinco cenários 100% hipotéticos carregáveis e ressalvas (classificação, crédito do cliente, fluxo de caixa, DAS de jan./fev. de 2027, janela de março/2027). Link no cabeçalho da calculadora principal.
 - **26/12/2026** — Aba **IBS/CBS Dentro ou Fora do DAS** mais compacta: espaçamentos, fontes e campos menores, entradas e parâmetros 2027 no mesmo cartão em grade densa, cenários em faixa compacta, resultado enxuto com destaque para a diferença (B − A) e o equilíbrio, e ressalvas em bloco recolhível, sem perder nenhuma. Fórmulas, cenários hipotéticos e valores inalterados.
