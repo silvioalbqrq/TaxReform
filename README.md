@@ -1,6 +1,6 @@
 # TaxReform | Calculadora IBS/CBS — Simples Nacional Pro
 
-Simulador técnico e estratégico para tomada de decisão no Simples Nacional frente à Reforma Tributária sobre o Consumo (**Emenda Constitucional nº 132/2023**, **Lei Complementar nº 123/2006**, **LC 214/2025**, **Resolução CGSN nº 186/2026** e **Resolução do Senado nº 61/2026**).
+Simulador técnico e estratégico para tomada de decisão no Simples Nacional frente à Reforma Tributária sobre o Consumo (**Emenda Constitucional nº 132/2023**, **Lei Complementar nº 123/2006**, **LC 214/2025**, **Resoluções CGSN nº 186/2026 e nº 200/2026** e **Resolução do Senado nº 61/2026**).
 
 > Visual padrão Hub Fiscal (navy, azul e esmeralda), fonte Plus Jakarta Sans, com logotipo e favicon próprios.
 
@@ -69,6 +69,8 @@ Para atualizar o seu site no GitHub Pages (`silvioalbqrq/TaxReform`):
 ---
 
 ## 🗓️ Histórico de atualizações
+
+- **30/12/2026** — Resolução CGSN nº 200/2026 incorporada à página principal e à aba IBS/CBS Dentro ou Fora do DAS: opção pelo regime regular já exercida válida, com eficácia suspensa de 01/01 a 28/02/2027; DAS de jan./fev. de 2027 pela tributação em vigor em 31/12/2026 (Anexos I a V da Resolução CGSN nº 140/2018), sem apuração nem parcela de IBS/CBS no Simples nesse bimestre; janelas de setembro/2026 e de cancelamento até 30/11/2026 marcadas como encerradas; cobrança de IBS/CBS a partir de 01/03/2027. Fórmulas e cenários inalterados.
 
 - **29/12/2026** — Página principal atualizada: padrão de 2027 com CBS de 10,4% e IBS de 0,1% (Resolução do Senado nº 61/2026), marco de cobrança em 01/03/2027 (tributos atuais até 28/02/2027; Simples puro sem destaque obrigatório até essa data), remoção dos textos de calibragem/estimativa da CBS e dos defaults de 8,8%; cenários de 2029/2033 rotulados como cenário aritmético do teto legal, sem alíquota futura fixada.
 
